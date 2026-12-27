@@ -474,7 +474,7 @@
   function showEndpointStatus(){
     const ip=readSharedIp();
     document.querySelectorAll('[data-endpoint-status]').forEach(el=>{
-      el.textContent=ip ? 'IP 已設定（院內限定）' : '尚未設定 IP';
+      el.textContent=ip ? 'IP 已設定' : '尚未設定 IP';
     });
     document.getElementById('intranet-ip-settings').textContent=ip ? '更改院內 IP' : '設定院內 IP';
   }
