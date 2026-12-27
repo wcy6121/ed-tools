@@ -44,6 +44,9 @@
   .searchbar + .sec{margin-top:6px;}
   .sec h2{margin:0 0 10px; font-size:1rem; font-weight:700; color:var(--navy);}
   .sec h2 small{margin-left:.6em; font-size:.8rem; font-weight:400; color:var(--muted);}
+  .sec-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .sec-head h2{margin:0;}
+  .sec-head .btn{flex:none; padding-inline:12px; font-family:inherit; cursor:pointer;}
 
   /* 常用工具：小格子 */
   .tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
@@ -117,8 +120,10 @@
   </div>
 
   <section class="sec" data-sec id="intranet-tools">
-    <h2>院內限定工具<small>獨立系統，須院內網路及原系統登入</small></h2>
-    <p class="meta"><button type="button" class="btn ghost" id="intranet-ip-settings">設定院內 IP</button> 三套工具共用一個 IP（僅保存在目前瀏覽器）。初次使用輸入一次即可。</p>
+    <div class="sec-head">
+      <h2>院內限定工具<small>須院內網路並登入</small></h2>
+      <button type="button" class="btn ghost" id="intranet-ip-settings">設定院內 IP</button>
+    </div>
     <div class="tiles">
       <a class="tile item" href="#intranet-tools" data-kw="CMI DRG ICD RW 健保 權重 分組 試算 院內限定" data-open-intranet="cmi">
         <span class="name">CMI／DRG 試算 AI Agent</span>
