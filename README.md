@@ -104,3 +104,4 @@ npm run deploy:pages       # kiwi-ed-tools.pages.dev（在暫存資料夾部署�
 ```
 
 ⚠️ **不要在 `worker/` 目錄裡跑 `wrangler pages project create` 或 `wrangler pages deploy`**：新版 wrangler 會讀到本目錄的 `wrangler.jsonc`，改成部署一支新 Worker 並把 tools.kiwi-ai.uk 綁過去（2026-09-27 發生過，已復原）。
+
