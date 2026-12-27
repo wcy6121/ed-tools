@@ -44,6 +44,9 @@
   .searchbar + .sec{margin-top:6px;}
   .sec h2{margin:0 0 10px; font-size:1rem; font-weight:700; color:var(--navy);}
   .sec h2 small{margin-left:.6em; font-size:.8rem; font-weight:400; color:var(--muted);}
+  .sec-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .sec-head h2{margin:0;}
+  .sec-head .btn{flex:none; padding-inline:12px; font-family:inherit; cursor:pointer;}
 
   /* 常用工具：小格子 */
   .tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
@@ -81,9 +84,6 @@
   .btn.ghost{color:var(--teal); background:var(--paper);}
   .btn.ghost:hover{background:var(--teal-l);}
 
-  .internal-tile .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
-  .internal-tile button{font:inherit; font-size:.88rem;cursor:pointer;}
-  .internal-tile .tag{margin-left:0;align-self:flex-start;}
   .meta{font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums;}
   .stale{display:block; color:var(--warn); font-weight:700;}
 
@@ -120,36 +120,26 @@
   </div>
 
   <section class="sec" data-sec id="intranet-tools">
-    <h2>院內限定工具<small>獨立系統，須院內網路及原系統登入</small></h2>
-    <p class="meta"><button type="button" class="btn ghost" id="intranet-ip-settings">設定院內 IP</button> 三套工具共用一個 IP（僅保存在目前瀏覽器）。初次使用輸入一次即可。</p>
+    <div class="sec-head">
+      <h2>院內限定工具<small>須院內網路並登入</small></h2>
+      <button type="button" class="btn ghost" id="intranet-ip-settings">設定院內 IP</button>
+    </div>
     <div class="tiles">
-      <article class="tile item internal-tile" data-kw="CMI DRG ICD RW 健保 權重 分組 試算" data-tool="cmi">
-        <span class="tag">院內限定</span>
+      <a class="tile item" href="#intranet-tools" data-kw="CMI DRG ICD RW 健保 權重 分組 試算 院內限定" data-open-intranet="cmi">
         <span class="name">CMI／DRG 試算 AI Agent</span>
         <span class="desc">診斷碼與 Tw-DRG 分組、相對權重試算。</span>
         <span class="meta" data-endpoint-status>尚未設定 IP</span>
-        <div class="btns">
-          <button type="button" class="btn primary" data-open-intranet="cmi">開啟</button>
-          </div>
-      </article>
-      <article class="tile item internal-tile" data-kw="Case Experience 住院 病歷 對話 個案" data-tool="case-experience">
-        <span class="tag">院內限定</span>
+      </a>
+      <a class="tile item" href="#intranet-tools" data-kw="Case Experience 住院 病歷 對話 個案 院內限定" data-open-intranet="case-experience">
         <span class="name">Case-Experience</span>
         <span class="desc">透過對話查詢與整理住院病歷，引用原始紀錄。</span>
         <span class="meta" data-endpoint-status>尚未設定 IP</span>
-        <div class="btns">
-          <button type="button" class="btn primary" data-open-intranet="case-experience">開啟</button>
-          </div>
-      </article>
-      <article class="tile item internal-tile" data-kw="ChatChart 門診 病歷 對話 引用" data-tool="chatchart">
-        <span class="tag">院內限定</span>
+      </a>
+      <a class="tile item" href="#intranet-tools" data-kw="ChatChart 門診 病歷 對話 引用 院內限定" data-open-intranet="chatchart">
         <span class="name">ChatChart</span>
         <span class="desc">透過對話查詢與整理門診病歷，引用原始紀錄。</span>
         <span class="meta" data-endpoint-status>尚未設定 IP</span>
-        <div class="btns">
-          <button type="button" class="btn primary" data-open-intranet="chatchart">開啟</button>
-          </div>
-      </article>
+      </a>
     </div>
   </section>
 
@@ -484,7 +474,7 @@
   function showEndpointStatus(){
     const ip=readSharedIp();
     document.querySelectorAll('[data-endpoint-status]').forEach(el=>{
-      el.textContent=ip ? 'IP 已設定（院內限定）' : '尚未設定 IP';
+      el.textContent=ip ? 'IP 已設定' : '尚未設定 IP';
     });
     document.getElementById('intranet-ip-settings').textContent=ip ? '更改院內 IP' : '設定院內 IP';
   }
@@ -500,9 +490,10 @@
   }
   showEndpointStatus();
   document.getElementById('intranet-ip-settings').addEventListener('click',editSharedIp);
-  document.querySelectorAll('[data-open-intranet]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const key=btn.dataset.openIntranet;
+  document.querySelectorAll('[data-open-intranet]').forEach(card=>{
+    card.addEventListener('click',e=>{
+      e.preventDefault();
+      const key=card.dataset.openIntranet;
       if (!Object.prototype.hasOwnProperty.call(internalPorts,key)) return;
       const ip=readSharedIp()||editSharedIp();
       if (ip) window.location.assign('http://'+ip+':'+internalPorts[key]+'/');
@@ -556,7 +547,7 @@
   q.addEventListener('input', run);
   q.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
-      const first = document.querySelector('main a.item:not([hidden]), main .item:not([hidden]) [data-open-intranet], #calcList a');
+      const first = document.querySelector('main a.item:not([hidden]), #calcList a');
       if (first && q.value.trim()) first.click();
     } else if (e.key === 'Escape') {
       q.value = ''; run();
