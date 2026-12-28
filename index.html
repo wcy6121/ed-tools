@@ -72,11 +72,6 @@
   .tag{display:inline-block; margin-left:.5em; padding:0 .45em; font-size:.74rem; font-weight:700; line-height:1.6;
     color:var(--teal); border:1px solid var(--teal); border-radius:4px; vertical-align:.12em;}
 
-  /* 上班小工具：文字在左、下載按鈕在右（窄螢幕換到下方） */
-  .row.dl{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;}
-  .row.dl .txt{flex:1 1 20rem; min-width:0;}
-  .row.dl .btns{display:flex; gap:8px; flex:none;}
-  .row.dl .btn{width:7.5rem; justify-content:center;}
   .btn{display:inline-flex; align-items:center; min-height:44px; padding:7px 14px; font-size:.88rem; font-weight:700; line-height:1.4; text-decoration:none;
     border:1.5px solid var(--teal); border-radius:8px; white-space:nowrap;}
   .btn.primary{background:var(--teal); color:#fff;}
@@ -92,10 +87,6 @@
   footer p{margin:10px 0 0;}
   footer a{color:var(--teal);}
 
-  @media (max-width:719px){
-    .row.dl .btns{width:100%;}
-    .row.dl .btn{flex:1 1 0; width:auto;}
-  }
   @media (min-width:720px){
     .top{padding-block:32px 26px;}
     .top h1{font-size:1.7rem;}
@@ -238,157 +229,7 @@
     </div>
   </section>
 
-  <section class="sec" data-sec>
-    <h2>規劃中</h2>
-    <div class="rows muted">
-      <div class="row item planned" data-kw="note2icd ICD 病歷 抽碼 LLM 診斷碼">
-        <span class="name">note2icd — 病歷自動抽 ICD 碼</span>
-        <span class="desc">貼上去識別化病歷 → 本機 LLM 抽診斷 → 官方候選碼 → 醫師確認。規格已定案，等院內環境。</span>
-        <span class="meta">尚未上線</span>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec" data-sec id="work-tools">
-    <h2>上班小工具<small>瀏覽器套件與 Windows 工具</small></h2>
-    <div class="rows">
-      <div class="row item dl" data-kw="雲端藥歷 健保雲端 藥歷 用藥 檢驗 影像 病理 手術 出院病摘 過敏 擴充功能 extension Chrome Edge zip 下載">
-        <div class="txt">
-          <span class="name">雲端藥歷整理小幫手</span>
-          <span class="desc">一頁看完健保雲端的用藥、檢驗、影像病理、手術、出院病摘與過敏；資料只在本機處理。</span>
-          <span class="meta">v1.6.0（2026-10-28）｜Edge／Chrome 擴充功能，解壓後載入｜更新前先停用舊版</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/medcloud.zip">下載 .zip</a>
-          <a class="btn ghost" href="medcloud.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="kmu-captcha-fill" data-kw="KMU 高醫 體系 單一入口 登入 驗證碼 captcha 自動填入 Safari Chrome Edge Comet extension 擴充功能 白名單">
-        <div class="txt">
-          <span class="name">KMU 體系驗證碼填入</span>
-          <span class="desc">在 KMU 體系登入頁於瀏覽器本機辨識 4 碼驗證碼並填入，不讀帳密、不自動送出。</span>
-          <span class="meta">v1.5（2026-11-24）｜一包包含 Chrome／Edge／Comet＋Safari App／Userscripts｜點圖換碼重新辨識</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="kmu-captcha-fill.zip?v=1.5.0&amp;bundle=universal" download="kmu-captcha-fill_1.5.zip">下載整合包 .zip</a>
-          <a class="btn ghost" href="kmu-captcha-fill.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="ed-overload-monitor" data-kw="急診 滿載 床位 空床 推床 留觀 監控 Chrome extension 擴充功能 zip 下載">
-        <div class="txt">
-          <span class="name">急診滿載監控</span>
-          <span class="desc">每 5 分鐘統計推床與空床，空床少於 4 床時跳出桌面提醒。</span>
-          <span class="meta">v0.3.1（2026-12-03）｜Chrome 擴充功能｜需開著已登入的病摘分頁</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/ed-overload-monitor.zip">下載 .zip</a>
-          <a class="btn ghost" href="ed-overload-monitor.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="er-session-extension" data-kw="急診 病摘 延長 時間 session 倒數 逾時 鎖定 高醫 岡山 Chrome extension 擴充功能 zip 下載">
-        <div class="txt">
-          <span class="name">急診病摘使用中延長時間</span>
-          <span class="desc">自動按「延長」維持登入，打病歷時不會被登出；支援本院與岡山。</span>
-          <span class="meta">v0.4.3（2026-11-03）｜Chrome 擴充功能</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/er-session-extension.zip">下載 .zip</a>
-          <a class="btn ghost" href="er-session-extension.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="kmu-note-abbrev" data-kw="病摘 縮寫 展開 全稱 abbreviation 縮寫展開 底線 Tab 追蹤修訂 CKEditor 岡山 highker21 Chrome extension 擴充功能 zip 下載 測試版">
-        <div class="txt">
-          <span class="name">病摘縮寫展開（測試版）</span>
-          <span class="desc">打完縮寫自動畫底線、游標旁顯示全稱，按 Tab 或點按鈕才展開，走追蹤修訂可退回；一字多義一定要先選意思。改自 highker21 的 v0.3.0；目前只在岡山病摘測試。</span>
-          <span class="meta">v0.4.0-rc1（2026-12-05）｜Chrome 擴充功能（需 Chrome 111 以上）｜院內測試中，展開後請自行核對</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/kmu-note-abbrev.zip">下載 .zip</a>
-          <a class="btn ghost" href="kmu-note-abbrev.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="cxr-relabel" data-kw="CXR 胸部X光 胸部 X 光 PACS 回顧 急診清單 影像 AI 平台 重新標註 標註 labelme PACS WebPACS 骨折 肺浸潤 重訓 高醫 岡山 Chrome Edge extension 擴充功能 zip 下載">
-        <div class="txt">
-          <span class="name">CXR 重新標註</span>
-          <span class="desc">從急診清單一鍵回顧病人的 WebPACS 影像；在 AI 平台結果頁、PACS 回顧或 WebPACS 上替胸部 X 光畫框，原圖與標註存到本機，供模型重訓；支援本院與岡山。</span>
-          <span class="meta">v1.0.0（2026-11-25）｜Chrome／Edge 擴充功能｜免登入接上＋窗寬窗位看片操作</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/cxr-relabel.zip">下載 .zip</a>
-          <a class="btn ghost" href="cxr-relabel.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" id="ncdr-auto-confirm" data-kw="NCDR 行動救護車 救護車 通報 通報清單 危急 OHCA AMI CVA TRAUMA 大傷 紅框 確認 自動確認 警示音 高醫 岡山 Chrome extension 擴充功能 zip 下載">
-        <div class="txt">
-          <span class="name">NCDR 通報清單自動確認</span>
-          <span class="desc">行動救護車通報清單紅框自動確認，另有獨立自動刷新開關；掃描、刷新各可選 10 秒／30 秒／1 分鐘，也可暫停確認、只刷新清單；支援本院與岡山。</span>
-          <span class="meta">v1.1.1（2026-12-04）｜Chrome 擴充功能｜需開著已登入的通報清單分頁</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/ncdr-auto-confirm.zip">下載 .zip</a>
-          <a class="btn ghost" href="ncdr-auto-confirm.html">使用說明</a>
-        </div>
-      </div>
-      <div id="kmugh-signature-helper" aria-hidden="true"></div>
-      <div class="row item dl" id="kmuh-signature-helper" data-kw="醫師 手寫 簽名 簽署 電子 同意書 SelfieSign 多位醫師 簽名助手 高醫 岡山 Chrome extension 擴充功能 zip 下載">
-        <div class="txt">
-          <span class="name">高醫同意書簽名助手</span>
-          <span class="desc">醫師直接手寫存檔或匯入圖片，選擇本次醫師後，一鍵導航、帶入簽名與確認，可選擇一併送出。</span>
-          <span class="meta">v0.5.1｜Chrome 擴充功能｜高醫本院與岡山</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/kmuh-signature-helper.zip">下載 .zip</a>
-          <a class="btn ghost" href="kmuh-signature-helper.html">使用說明</a>
-        </div>
-      </div>
-      <!-- gh-only:start 以下程式只在 github.io 與 er.kiwi-ai.uk 顯示；tools.kiwi-ai.uk 與 pages.dev 由 Worker 整段拿掉 -->
-      <div class="row item dl" data-gh-only data-kw="同意書 數位簽名 ConsentForm 卡簽 岡山 高醫 KMUH KMUGH 60秒 1分鐘 自動關閉 exe Windows 下載">
-        <div class="txt">
-          <span class="name">KMUH 數位簽名同意書系統自動關閉工具</span>
-          <span class="desc">簽名網頁開啟 1 分鐘後自動關閉，保留醫師卡簽時間。</span>
-          <span class="meta">Windows 10／11｜免安裝 exe｜可設開機自動啟動</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip">下載 .zip</a>
-          <a class="btn ghost" href="kmuh-consent-autocloser.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" data-gh-only data-kw="多瀏覽器 Chrome Comet Edge IE 深色模式 暗色 夜間 dark mode 護眼 夜班 exe Windows 下載">
-        <div class="txt">
-          <span class="name">多瀏覽器深色模式切換</span>
-          <span class="desc">一鍵把 Chrome、Comet、Edge 切成深色模式，也能還原。</span>
-          <span class="meta">Windows 10／11｜.bat 免安裝｜會關閉瀏覽器，請先存好表單</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/xyzKIWI/chrome-dark-mode/releases/latest/download/ChromeDarkMode.bat">下載 .bat</a>
-          <a class="btn ghost" href="chrome-dark-mode.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" data-gh-only data-kw="MouseJiggle mouse jiggler 滑鼠 防閒置 Zen Normal 系統匣 開機啟動 portable exe zip Windows 下載">
-        <div class="txt">
-          <span class="name">MouseJiggle 滑鼠防閒置工具</span>
-          <span class="desc">防止電腦閒置鎖定；Zen 模式不會移動游標。</span>
-          <span class="meta">Windows 10／11（需 .NET 4.8）｜免安裝｜請依院內資安規範使用</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/xyzKIWI/MouseJiggle/releases/latest/download/MouseJiggle.zip">下載 .zip</a>
-          <a class="btn ghost" href="mousejiggle.html">使用說明</a>
-        </div>
-      </div>
-      <div class="row item dl" data-gh-only data-kw="清理 暫存 Temp 快取 Windows Update Prefetch 資源回收筒 DNS 清理 bat 批次檔 Windows 下載">
-        <div class="txt">
-          <span class="name">Windows 暫存與快取清理</span>
-          <span class="desc">雙擊清除暫存、快取與資源回收筒；用系統管理員身分執行可清得更多。</span>
-          <span class="meta">Windows｜.bat 免安裝，可先用記事本檢查</span>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/xyzKIWI/windows-clean/releases/latest/download/Clean.bat">下載 .bat</a>
-          <a class="btn ghost" href="windows-clean.html">使用說明</a>
-        </div>
-      </div>
-      <!-- gh-only:end -->
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
@@ -406,7 +247,6 @@
   const CALC = [{"n": "MAP", "c": "核心十項", "p": "calc-ten.html"}, {"n": "休克指數", "c": "核心十項", "p": "calc-ten.html"}, {"n": "Parkland", "c": "核心十項", "p": "calc-ten.html"}, {"n": "4-2-1", "c": "核心十項", "p": "calc-ten.html"}, {"n": "qSOFA", "c": "核心十項", "p": "calc-ten.html"}, {"n": "CRB-65", "c": "核心十項", "p": "calc-ten.html"}, {"n": "NEXUS 頸椎", "c": "核心十項", "p": "calc-ten.html"}, {"n": "Ottawa 膝", "c": "核心十項", "p": "calc-ten.html"}, {"n": "sPESI", "c": "核心十項", "p": "calc-ten.html"}, {"n": "ABCD²", "c": "核心十項", "p": "calc-ten.html"}, {"n": "ABC Score 大量輸血預測", "c": "外傷", "p": "calc-trauma.html"}, {"n": "NEXUS Head CT 準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "Pittsburgh 膝關節準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "九則法 Rule of Nines 燒傷面積", "c": "外傷", "p": "calc-trauma.html"}, {"n": "STUMBL / Battle 肋骨骨折評分", "c": "外傷", "p": "calc-trauma.html"}, {"n": "Canadian C-Spine Rule 頸椎影像決策", "c": "外傷", "p": "calc-trauma.html"}, {"n": "Canadian CT Head Rule 頭部 CT 決策", "c": "外傷", "p": "calc-trauma.html"}, {"n": "Modified Denver 準則（鈍性腦血管損傷 BCVI）", "c": "外傷", "p": "calc-trauma.html"}, {"n": "New Orleans 頭部 CT 準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "NEXUS Chest CT 準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "NEXUS Chest 鈍性胸傷影像準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "Ottawa 踝關節準則", "c": "外傷", "p": "calc-trauma.html"}, {"n": "4PEPS 四階肺栓塞臨床機率", "c": "心血管", "p": "calc-cardio.html"}, {"n": "CHA₂DS₂-VASc 心房顫動中風風險", "c": "心血管", "p": "calc-cardio.html"}, {"n": "校正 QT 間期 QTc", "c": "心血管", "p": "calc-cardio.html"}, {"n": "HEAR Score（胸痛，不含 troponin）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "Killip 分級（急性心肌梗塞心衰竭）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "PERC 肺栓塞排除準則", "c": "心血管", "p": "calc-cardio.html"}, {"n": "PESI 肺栓塞嚴重度指數", "c": "心血管", "p": "calc-cardio.html"}, {"n": "TIMI 風險評分（STEMI）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "ADD-RS 主動脈剝離風險評分", "c": "心血管", "p": "calc-cardio.html"}, {"n": "修正 Geneva 評分（肺栓塞）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "Wells 準則（深部靜脈栓塞 DVT）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "Wells 準則（肺栓塞 PE）", "c": "心血管", "p": "calc-cardio.html"}, {"n": "Modified Rankin Scale（神經功能失能）", "c": "神經", "p": "calc-neuro.html"}, {"n": "RACE 大血管阻塞評估", "c": "神經", "p": "calc-neuro.html"}, {"n": "tPA (alteplase) 中風劑量", "c": "神經", "p": "calc-neuro.html"}, {"n": "ABC/2 腦出血體積估算", "c": "神經", "p": "calc-neuro.html"}, {"n": "GCS 昏迷指數", "c": "神經", "p": "calc-neuro.html"}, {"n": "Hunt-Hess 蛛網膜下腔出血分級", "c": "神經", "p": "calc-neuro.html"}, {"n": "ICH Score 腦出血預後", "c": "神經", "p": "calc-neuro.html"}, {"n": "NIHSS 中風量表", "c": "神經", "p": "calc-neuro.html"}, {"n": "Ottawa SAH 準則（頭痛）", "c": "神經", "p": "calc-neuro.html"}, {"n": "BRUE 2.0 風險預測", "c": "兒科", "p": "calc-peds.html"}, {"n": "PECARN 兒童頸椎損傷影像決策", "c": "兒科", "p": "calc-peds.html"}, {"n": "PECARN 兒童腹內傷風險", "c": "兒科", "p": "calc-peds.html"}, {"n": "BRUE 準則（嬰兒不明原因短暫事件）", "c": "兒科", "p": "calc-peds.html"}, {"n": "PECARN 兒童頭部外傷影像決策", "c": "兒科", "p": "calc-peds.html"}, {"n": "兒童氣管內管尺寸", "c": "兒科", "p": "calc-peds.html"}, {"n": "兒童外傷評分 PTS", "c": "兒科", "p": "calc-peds.html"}, {"n": "Westley 咳吼嚴重度", "c": "兒科", "p": "calc-peds.html"}, {"n": "理想體重 IBW / 校正體重 ABW", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "MEWS 早期警示評分", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "NEWS 國家早期警示評分", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "NEWS2 國家早期警示評分", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "尿量 / 體液平衡", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "RASS 鎮靜躁動量表", "c": "檢傷與流程", "p": "calc-triage.html"}, {"n": "氣管內管深度與潮氣容積", "c": "呼吸／感染", "p": "calc-resp.html"}, {"n": "HEAVEN 困難插管預測", "c": "呼吸／感染", "p": "calc-resp.html"}, {"n": "SpO₂/FiO₂ 比值", "c": "呼吸／感染", "p": "calc-resp.html"}, {"n": "修正 Centor（McIsaac）咽炎評分", "c": "呼吸／感染", "p": "calc-resp.html"}, {"n": "ROX Index（HFNC 插管風險）", "c": "呼吸／感染", "p": "calc-resp.html"}, {"n": "BAWS 簡式酒精戒斷量表", "c": "中毒／精神", "p": "calc-tox.html"}, {"n": "CIWA-Ar 酒精戒斷評估", "c": "中毒／精神", "p": "calc-tox.html"}, {"n": "C-SSRS 哥倫比亞自殺嚴重度量表", "c": "中毒／精神", "p": "calc-tox.html"}, {"n": "HEADS-ED 兒少心理社會篩檢", "c": "中毒／精神", "p": "calc-tox.html"}, {"n": "Acetaminophen 過量 NAC 劑量", "c": "中毒／精神", "p": "calc-tox.html"}, {"n": "Rockall 評分（完整版）", "c": "腸胃／其他", "p": "calc-gi.html"}, {"n": "Rockall 評分（內視鏡前）", "c": "腸胃／其他", "p": "calc-gi.html"}, {"n": "West Haven 肝性腦病分級", "c": "腸胃／其他", "p": "calc-gi.html"}, {"n": "Burch-Wartofsky 甲狀腺風暴評分", "c": "腸胃／其他", "p": "calc-gi.html"}, {"n": "TWIST 睪丸扭轉評分", "c": "腸胃／其他", "p": "calc-gi.html"}];
   // Clinical Tools 主站與備援站共用 GH 對應表，直接連到原工具，避免依賴 Worker 短路徑代理。
   const KIWI = "https://er.kiwi-ai.uk/";
-  const ON_GITHUB = location.hostname.endsWith('github.io');
   const GH = {
     "https://er.kiwi-ai.uk/abx/": "https://xyzkiwi.github.io/abx/",
     "https://er.kiwi-ai.uk/icd10/": "https://wcy6121.github.io/icd10/",
@@ -414,14 +254,6 @@
     "https://er.kiwi-ai.uk/heparin/": "https://xyzkiwi.github.io/heparin/",
     "https://er.kiwi-ai.uk/na/": "https://xyzkiwi.github.io/na/",
     "https://er.kiwi-ai.uk/calc/": "https://xyzkiwi.github.io/calc/",
-    "https://er.kiwi-ai.uk/medcloud.zip": "https://github.com/xyzKIWI/CloudMedicationHelper/releases/latest/download/CloudMedicationHelper.zip",
-    "https://er.kiwi-ai.uk/ed-overload-monitor.zip": "https://xyzkiwi.github.io/ed-tools/releases/ed-overload-monitor/ed-overload-monitor-chrome-0.3.1.zip",
-    "https://er.kiwi-ai.uk/er-session-extension.zip": "https://xyzkiwi.github.io/ed-tools/releases/er-session-extension/er-session-extension-v0.4.3.zip",
-    "https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip": "https://xyzkiwi.github.io/ed-tools/kmuh-consent-autocloser.zip",
-    "https://er.kiwi-ai.uk/cxr-relabel.zip": "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
-    "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
-    "https://er.kiwi-ai.uk/kmu-note-abbrev.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmu-note-abbrev/kmu-note-abbrev-0.4.0-rc1.zip",
-    "https://er.kiwi-ai.uk/kmuh-signature-helper.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmuh-signature-helper/kmuh-signature-helper-0.5.1.zip",
   };
   const remap = h => GH[h];
   document.querySelectorAll('a[href]').forEach(a => {
@@ -430,9 +262,6 @@
   });
   const CALC_BASE = remap(KIWI + 'calc/') || KIWI + 'calc/';
 
-  // 上班小程式只放 github.io 與 er.kiwi-ai.uk（院內防毒因 exe 下載封了 tools.kiwi-ai.uk）；tools 與 pages.dev 只留雲端藥歷
-  const SHOW_PROGRAMS = ON_GITHUB || location.hostname === 'er.kiwi-ai.uk';
-  if (!SHOW_PROGRAMS) document.querySelectorAll('[data-gh-only]').forEach(el => el.remove());
   const STALE_DAYS = 90;
 
   // 校對日超過 90 天就提醒
